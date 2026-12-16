@@ -6,8 +6,11 @@ without saying so in a build's notes. "Builds" point to the rows of
 ROADMAP.md → Done, which hold the full wording; this list does not replace
 them.
 
-Measured on the VM, 2026-12-16: `./gradlew test` passes, 235 tests in 32
-classes, 0 failures.
+Measured on the VM, 2026-12-16: `./gradlew test` passes, 156 tests in 32
+classes, 0 failures, the same for the debug and the release variant. (This
+line first said 235: the VM's release variant had stale results, 79 tests
+from an older build, and they were added in. Rebuilt with
+`--rerun-tasks`, both variants run the same tests.)
 
 **Shown by** has three values:
 - a test class: the behaviour is checked without a phone;
@@ -19,15 +22,15 @@ classes, 0 failures.
 
 | What | Builds | Shown by |
 |---|---|---|
-| Tap, 8 swipe directions, hold, slide, circle and round-trip gestures on a key | upstream | device |
-| Modifiers: Shift (double-tap locks, ↑ Caps Lock, → Compose), Ctrl, Alt, Fn, latched and locked | upstream, 36 | `KeyModifierTest`, `ModmapTest`, `ComposeKeyTest` · part |
+| Tap, 8 swipe directions, hold, slide, circle and round-trip gestures on a key | upstream | `TouchReplayTest` · part (which key is under the finger: device) |
+| Modifiers: Shift (double-tap locks, ↑ Caps Lock, → Compose), Ctrl, Alt, Fn, latched and locked | upstream, 36 | `KeyModifierTest`, `ModmapTest`, `ComposeKeyTest`, `TouchReplayTest` (latch, lock, hold, auto-capitalisation's shift) · part |
 | Key values: characters, key events, strings, macros, old syntax | upstream | `KeyValueParserTest`, `KeyValueTest` |
 | Auto-capitalisation, numeric and PIN layouts for number fields, password fields | upstream | device |
 | Landscape and split (foldable) layouts | upstream | `LayoutLandscapeModifierTest` · part |
-| Emoji pane, voice typing switch, vibration, key repeat | upstream, 69 | device |
+| Emoji pane, voice typing switch, vibration, key repeat | upstream, 69 | key repeat: `TouchReplayTest`; the rest: device |
 | Backspace: ↑ switches ⌫ / ⌦, ↓ cuts the selection, ← applies Verse's look, split ⅔ ⌫ / ⅓ ⌦ when 2 keys wide | 17, 38, 48–49, 70, 72 | `KeyMapTest.backspace_split` · part |
 | Ctrl ↖ undo, Ctrl ↗ redo | 39 | device |
-| Hold a key opens its editor when key repeat is off | 69 | device |
+| Hold a key opens its editor when key repeat is off | 69 | `TouchReplayTest` · part (the editor opening: device) |
 
 ## 2 · Layouts
 
@@ -117,3 +120,25 @@ depend on only those two; (2) touch and gestures, the area with the fewest
 tests (section 1 is almost all *device*), behind touch-replay tests written
 against the old core first; (3) the service (`Keyboard2`), where the 92
 calls show Input Layer's features hooked into upstream's flow one by one.
+
+## Touch replay (part B, first step)
+
+`TouchReplayTest` plays scripted touches through the touch handling
+(`Pointers`, `Gesture`, `KeyModifier`) on `il_qwerty.xml` and writes down
+every report: key down, key up with its modifiers, repeat, slider steps,
+latch / lock changes, the hold that opens the key editor. Build 89's answers
+are `test/juloo.keyboard2/touch_replay.txt` (39 scripts, 1 500 lines); a new
+core must give the same lines. For that, `Pointers` reads its settings and
+its timers through `Pointers.Settings` and `Pointers.Timers` (build 90: no
+change in what it does).
+
+Not in the replay: which key lies under a finger and the drawing (the
+view), and what a reported key then does in the app (`KeyEventHandler`).
+
+Read in the record, kept as they are, since the remaster changes nothing
+unsaid:
+- A circle that turns back still types the circle's key (capital E on e):
+  the gesture is cancelled but the pointer keeps the value.
+- Out and back to the middle on a corner with nothing (s, top-right)
+  reports a key up with no key.
+- Out and back on e's 3 gives F3; on .'s ? gives ¿.

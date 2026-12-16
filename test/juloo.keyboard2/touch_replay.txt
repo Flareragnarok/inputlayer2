@@ -1,0 +1,1544 @@
+Touch replay on srcs/layouts/il_qwerty.xml: '>' is a touch, '=' the state after it, the rest is what the core reports.
+
+== tap
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> up 0
+  up Char:e/0 []
+  = mods [] timers 0
+> down 0 space
+  down Editing:SPACE_BAR/7800000
+  = mods [Editing:SPACE_BAR/7800000] timers 1
+> up 0
+  up Editing:SPACE_BAR/7800000 []
+  = mods [] timers 0
+> down 0 enter
+  down Keyevent:66/5000000
+  = mods [Keyevent:66/5000000] timers 1
+> up 0
+  up Keyevent:66/5000000 []
+  = mods [] timers 0
+> down 0 backspace
+  down Editing:BACKSPACE/5000000
+  = mods [Editing:BACKSPACE/5000000] timers 1
+> up 0
+  up Editing:BACKSPACE/5000000 []
+  = mods [] timers 0
+
+== a move shorter than the swipe distance is a tap
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 17,-11
+> up 0
+  up Char:e/0 []
+  = mods [] timers 0
+
+== swipe e in the 16 directions
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 10,-50
+  down Char:3/0 swipe
+> up 0
+  up Char:3/0 []
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 24,-36
+  down Char:3/0 swipe
+> up 0
+  up Char:3/0 []
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 36,-24
+  down Char:3/0 swipe
+> up 0
+  up Char:3/0 []
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 50,-10
+  down Char:3/0 swipe
+> up 0
+  up Char:3/0 []
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 50,10
+  down Char:ê/0 swipe
+> up 0
+  up Char:ê/0 []
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 36,24
+  down Char:ê/0 swipe
+> up 0
+  up Char:ê/0 []
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 24,36
+  down Char:ê/0 swipe
+> up 0
+  up Char:ê/0 []
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 10,50
+  down Char:ë/0 swipe
+> up 0
+  up Char:ë/0 []
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 -10,50
+  down Char:ë/0 swipe
+> up 0
+  up Char:ë/0 []
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 -24,36
+  down Char:è/0 swipe
+> up 0
+  up Char:è/0 []
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 -36,24
+  down Char:è/0 swipe
+> up 0
+  up Char:è/0 []
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 -50,10
+  down Char:è/0 swipe
+> up 0
+  up Char:è/0 []
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 -50,-10
+  down Char:é/0 swipe
+> up 0
+  up Char:é/0 []
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 -36,-24
+  down Char:é/0 swipe
+> up 0
+  up Char:é/0 []
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 -24,-36
+  down Char:é/0 swipe
+> up 0
+  up Char:é/0 []
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 -10,-50
+  down Char:é/0 swipe
+> up 0
+  up Char:é/0 []
+  = mods [] timers 0
+
+== swipe . in the 16 directions
+> down 0 .
+  down Char:./0
+  = mods [Char:./0] timers 1
+> move 0 10,-50
+  down Char:?/0 swipe
+> up 0
+  up Char:?/0 []
+  = mods [] timers 0
+> down 0 .
+  down Char:./0
+  = mods [Char:./0] timers 1
+> move 0 24,-36
+  down Char:!/0 swipe
+> up 0
+  up Char:!/0 []
+  = mods [] timers 0
+> down 0 .
+  down Char:./0
+  = mods [Char:./0] timers 1
+> move 0 36,-24
+  down Char:!/0 swipe
+> up 0
+  up Char:!/0 []
+  = mods [] timers 0
+> down 0 .
+  down Char:./0
+  = mods [Char:./0] timers 1
+> move 0 50,-10
+  down Char:!/0 swipe
+> up 0
+  up Char:!/0 []
+  = mods [] timers 0
+> down 0 .
+  down Char:./0
+  = mods [Char:./0] timers 1
+> move 0 50,10
+  down Char:!/0 swipe
+> up 0
+  up Char:!/0 []
+  = mods [] timers 0
+> down 0 .
+  down Char:./0
+  = mods [Char:./0] timers 1
+> move 0 36,24
+  down Char::/0 swipe
+> up 0
+  up Char::/0 []
+  = mods [] timers 0
+> down 0 .
+  down Char:./0
+  = mods [Char:./0] timers 1
+> move 0 24,36
+  down Char::/0 swipe
+> up 0
+  up Char::/0 []
+  = mods [] timers 0
+> down 0 .
+  down Char:./0
+  = mods [Char:./0] timers 1
+> move 0 10,50
+  down Char::/0 swipe
+> up 0
+  up Char::/0 []
+  = mods [] timers 0
+> down 0 .
+  down Char:./0
+  = mods [Char:./0] timers 1
+> move 0 -10,50
+  down Char::/0 swipe
+> up 0
+  up Char::/0 []
+  = mods [] timers 0
+> down 0 .
+  down Char:./0
+  = mods [Char:./0] timers 1
+> move 0 -24,36
+  down Char::/0 swipe
+> up 0
+  up Char::/0 []
+  = mods [] timers 0
+> down 0 .
+  down Char:./0
+  = mods [Char:./0] timers 1
+> move 0 -36,24
+  down Char::/0 swipe
+> up 0
+  up Char::/0 []
+  = mods [] timers 0
+> down 0 .
+  down Char:./0
+  = mods [Char:./0] timers 1
+> move 0 -50,10
+  down Char:'/0 swipe
+> up 0
+  up Char:'/0 []
+  = mods [] timers 0
+> down 0 .
+  down Char:./0
+  = mods [Char:./0] timers 1
+> move 0 -50,-10
+  down Char:'/0 swipe
+> up 0
+  up Char:'/0 []
+  = mods [] timers 0
+> down 0 .
+  down Char:./0
+  = mods [Char:./0] timers 1
+> move 0 -36,-24
+  down Char:'/0 swipe
+> up 0
+  up Char:'/0 []
+  = mods [] timers 0
+> down 0 .
+  down Char:./0
+  = mods [Char:./0] timers 1
+> move 0 -24,-36
+  down Char:'/0 swipe
+> up 0
+  up Char:'/0 []
+  = mods [] timers 0
+> down 0 .
+  down Char:./0
+  = mods [Char:./0] timers 1
+> move 0 -10,-50
+  down Char:?/0 swipe
+> up 0
+  up Char:?/0 []
+  = mods [] timers 0
+
+== swipe q in the 16 directions
+> down 0 q
+  down Char:q/0
+  = mods [Char:q/0] timers 1
+> move 0 10,-50
+  down Char:1/0 swipe
+> up 0
+  up Char:1/0 []
+  = mods [] timers 0
+> down 0 q
+  down Char:q/0
+  = mods [Char:q/0] timers 1
+> move 0 24,-36
+  down Char:1/0 swipe
+> up 0
+  up Char:1/0 []
+  = mods [] timers 0
+> down 0 q
+  down Char:q/0
+  = mods [Char:q/0] timers 1
+> move 0 36,-24
+  down Char:1/0 swipe
+> up 0
+  up Char:1/0 []
+  = mods [] timers 0
+> down 0 q
+  down Char:q/0
+  = mods [Char:q/0] timers 1
+> move 0 50,-10
+  down Char:1/0 swipe
+> up 0
+  up Char:1/0 []
+  = mods [] timers 0
+> down 0 q
+  down Char:q/0
+  = mods [Char:q/0] timers 1
+> move 0 50,10
+  down Char:1/0 swipe
+> up 0
+  up Char:1/0 []
+  = mods [] timers 0
+> down 0 q
+  down Char:q/0
+  = mods [Char:q/0] timers 1
+> move 0 36,24
+  down Char:1/0 swipe
+> up 0
+  up Char:1/0 []
+  = mods [] timers 0
+> down 0 q
+  down Char:q/0
+  = mods [Char:q/0] timers 1
+> move 0 24,36
+> up 0
+  up Char:q/0 []
+  = mods [] timers 0
+> down 0 q
+  down Char:q/0
+  = mods [Char:q/0] timers 1
+> move 0 10,50
+> up 0
+  up Char:q/0 []
+  = mods [] timers 0
+> down 0 q
+  down Char:q/0
+  = mods [Char:q/0] timers 1
+> move 0 -10,50
+> up 0
+  up Char:q/0 []
+  = mods [] timers 0
+> down 0 q
+  down Char:q/0
+  = mods [Char:q/0] timers 1
+> move 0 -24,36
+> up 0
+  up Char:q/0 []
+  = mods [] timers 0
+> down 0 q
+  down Char:q/0
+  = mods [Char:q/0] timers 1
+> move 0 -36,24
+> up 0
+  up Char:q/0 []
+  = mods [] timers 0
+> down 0 q
+  down Char:q/0
+  = mods [Char:q/0] timers 1
+> move 0 -50,10
+> up 0
+  up Char:q/0 []
+  = mods [] timers 0
+> down 0 q
+  down Char:q/0
+  = mods [Char:q/0] timers 1
+> move 0 -50,-10
+> up 0
+  up Char:q/0 []
+  = mods [] timers 0
+> down 0 q
+  down Char:q/0
+  = mods [Char:q/0] timers 1
+> move 0 -36,-24
+> up 0
+  up Char:q/0 []
+  = mods [] timers 0
+> down 0 q
+  down Char:q/0
+  = mods [Char:q/0] timers 1
+> move 0 -24,-36
+  down Char:1/0 swipe
+> up 0
+  up Char:1/0 []
+  = mods [] timers 0
+> down 0 q
+  down Char:q/0
+  = mods [Char:q/0] timers 1
+> move 0 -10,-50
+  down Char:1/0 swipe
+> up 0
+  up Char:1/0 []
+  = mods [] timers 0
+
+== swipe s in the 16 directions
+> down 0 s
+  down Char:s/0
+  = mods [Char:s/0] timers 1
+> move 0 10,-50
+> up 0
+  up Char:s/0 []
+  = mods [] timers 0
+> down 0 s
+  down Char:s/0
+  = mods [Char:s/0] timers 1
+> move 0 24,-36
+> up 0
+  up Char:s/0 []
+  = mods [] timers 0
+> down 0 s
+  down Char:s/0
+  = mods [Char:s/0] timers 1
+> move 0 36,-24
+> up 0
+  up Char:s/0 []
+  = mods [] timers 0
+> down 0 s
+  down Char:s/0
+  = mods [Char:s/0] timers 1
+> move 0 50,-10
+> up 0
+  up Char:s/0 []
+  = mods [] timers 0
+> down 0 s
+  down Char:s/0
+  = mods [Char:s/0] timers 1
+> move 0 50,10
+> up 0
+  up Char:s/0 []
+  = mods [] timers 0
+> down 0 s
+  down Char:s/0
+  = mods [Char:s/0] timers 1
+> move 0 36,24
+> up 0
+  up Char:s/0 []
+  = mods [] timers 0
+> down 0 s
+  down Char:s/0
+  = mods [Char:s/0] timers 1
+> move 0 24,36
+> up 0
+  up Char:s/0 []
+  = mods [] timers 0
+> down 0 s
+  down Char:s/0
+  = mods [Char:s/0] timers 1
+> move 0 10,50
+> up 0
+  up Char:s/0 []
+  = mods [] timers 0
+> down 0 s
+  down Char:s/0
+  = mods [Char:s/0] timers 1
+> move 0 -10,50
+> up 0
+  up Char:s/0 []
+  = mods [] timers 0
+> down 0 s
+  down Char:s/0
+  = mods [Char:s/0] timers 1
+> move 0 -24,36
+> up 0
+  up Char:s/0 []
+  = mods [] timers 0
+> down 0 s
+  down Char:s/0
+  = mods [Char:s/0] timers 1
+> move 0 -36,24
+> up 0
+  up Char:s/0 []
+  = mods [] timers 0
+> down 0 s
+  down Char:s/0
+  = mods [Char:s/0] timers 1
+> move 0 -50,10
+> up 0
+  up Char:s/0 []
+  = mods [] timers 0
+> down 0 s
+  down Char:s/0
+  = mods [Char:s/0] timers 1
+> move 0 -50,-10
+> up 0
+  up Char:s/0 []
+  = mods [] timers 0
+> down 0 s
+  down Char:s/0
+  = mods [Char:s/0] timers 1
+> move 0 -36,-24
+> up 0
+  up Char:s/0 []
+  = mods [] timers 0
+> down 0 s
+  down Char:s/0
+  = mods [Char:s/0] timers 1
+> move 0 -24,-36
+> up 0
+  up Char:s/0 []
+  = mods [] timers 0
+> down 0 s
+  down Char:s/0
+  = mods [Char:s/0] timers 1
+> move 0 -10,-50
+> up 0
+  up Char:s/0 []
+  = mods [] timers 0
+
+== swipe il_symbols in the 16 directions
+> down 0 il_symbols
+  down Event:STUDIO_SYMBOLS/6400000
+  = mods [Event:STUDIO_SYMBOLS/6400000] timers 1
+> move 0 10,-50
+  down Event:STUDIO_REDO/5400000 swipe
+> up 0
+  up Event:STUDIO_REDO/5400000 []
+  = mods [] timers 0
+> down 0 il_symbols
+  down Event:STUDIO_SYMBOLS/6400000
+  = mods [Event:STUDIO_SYMBOLS/6400000] timers 1
+> move 0 24,-36
+  down Event:STUDIO_REDO/5400000 swipe
+> up 0
+  up Event:STUDIO_REDO/5400000 []
+  = mods [] timers 0
+> down 0 il_symbols
+  down Event:STUDIO_SYMBOLS/6400000
+  = mods [Event:STUDIO_SYMBOLS/6400000] timers 1
+> move 0 36,-24
+  down Event:STUDIO_REDO/5400000 swipe
+> up 0
+  up Event:STUDIO_REDO/5400000 []
+  = mods [] timers 0
+> down 0 il_symbols
+  down Event:STUDIO_SYMBOLS/6400000
+  = mods [Event:STUDIO_SYMBOLS/6400000] timers 1
+> move 0 50,-10
+  down Event:STUDIO_REDO/5400000 swipe
+> up 0
+  up Event:STUDIO_REDO/5400000 []
+  = mods [] timers 0
+> down 0 il_symbols
+  down Event:STUDIO_SYMBOLS/6400000
+  = mods [Event:STUDIO_SYMBOLS/6400000] timers 1
+> move 0 50,10
+  down Event:STUDIO_REDO/5400000 swipe
+> up 0
+  up Event:STUDIO_REDO/5400000 []
+  = mods [] timers 0
+> down 0 il_symbols
+  down Event:STUDIO_SYMBOLS/6400000
+  = mods [Event:STUDIO_SYMBOLS/6400000] timers 1
+> move 0 36,24
+  down Event:STUDIO_REDO/5400000 swipe
+> up 0
+  up Event:STUDIO_REDO/5400000 []
+  = mods [] timers 0
+> down 0 il_symbols
+  down Event:STUDIO_SYMBOLS/6400000
+  = mods [Event:STUDIO_SYMBOLS/6400000] timers 1
+> move 0 24,36
+> up 0
+  up Event:STUDIO_SYMBOLS/6400000 []
+  = mods [] timers 0
+> down 0 il_symbols
+  down Event:STUDIO_SYMBOLS/6400000
+  = mods [Event:STUDIO_SYMBOLS/6400000] timers 1
+> move 0 10,50
+> up 0
+  up Event:STUDIO_SYMBOLS/6400000 []
+  = mods [] timers 0
+> down 0 il_symbols
+  down Event:STUDIO_SYMBOLS/6400000
+  = mods [Event:STUDIO_SYMBOLS/6400000] timers 1
+> move 0 -10,50
+> up 0
+  up Event:STUDIO_SYMBOLS/6400000 []
+  = mods [] timers 0
+> down 0 il_symbols
+  down Event:STUDIO_SYMBOLS/6400000
+  = mods [Event:STUDIO_SYMBOLS/6400000] timers 1
+> move 0 -24,36
+> up 0
+  up Event:STUDIO_SYMBOLS/6400000 []
+  = mods [] timers 0
+> down 0 il_symbols
+  down Event:STUDIO_SYMBOLS/6400000
+  = mods [Event:STUDIO_SYMBOLS/6400000] timers 1
+> move 0 -36,24
+  down Event:STUDIO_UNDO/5400000 swipe
+> up 0
+  up Event:STUDIO_UNDO/5400000 []
+  = mods [] timers 0
+> down 0 il_symbols
+  down Event:STUDIO_SYMBOLS/6400000
+  = mods [Event:STUDIO_SYMBOLS/6400000] timers 1
+> move 0 -50,10
+  down Event:STUDIO_UNDO/5400000 swipe
+> up 0
+  up Event:STUDIO_UNDO/5400000 []
+  = mods [] timers 0
+> down 0 il_symbols
+  down Event:STUDIO_SYMBOLS/6400000
+  = mods [Event:STUDIO_SYMBOLS/6400000] timers 1
+> move 0 -50,-10
+  down Event:STUDIO_UNDO/5400000 swipe
+> up 0
+  up Event:STUDIO_UNDO/5400000 []
+  = mods [] timers 0
+> down 0 il_symbols
+  down Event:STUDIO_SYMBOLS/6400000
+  = mods [Event:STUDIO_SYMBOLS/6400000] timers 1
+> move 0 -36,-24
+  down Event:STUDIO_UNDO/5400000 swipe
+> up 0
+  up Event:STUDIO_UNDO/5400000 []
+  = mods [] timers 0
+> down 0 il_symbols
+  down Event:STUDIO_SYMBOLS/6400000
+  = mods [Event:STUDIO_SYMBOLS/6400000] timers 1
+> move 0 -24,-36
+  down Event:STUDIO_UNDO/5400000 swipe
+> up 0
+  up Event:STUDIO_UNDO/5400000 []
+  = mods [] timers 0
+> down 0 il_symbols
+  down Event:STUDIO_SYMBOLS/6400000
+  = mods [Event:STUDIO_SYMBOLS/6400000] timers 1
+> move 0 -10,-50
+  down Event:STUDIO_UNDO/5400000 swipe
+> up 0
+  up Event:STUDIO_UNDO/5400000 []
+  = mods [] timers 0
+
+== swipe studio_sector_step in the 16 directions
+> down 0 studio_sector_step
+  down Event:STUDIO_SECTOR_STEP/6400000
+  = mods [Event:STUDIO_SECTOR_STEP/6400000] timers 1
+> move 0 10,-50
+  down Keyevent:19/5000000 swipe
+> up 0
+  up Keyevent:19/5000000 []
+  = mods [] timers 0
+> down 0 studio_sector_step
+  down Event:STUDIO_SECTOR_STEP/6400000
+  = mods [Event:STUDIO_SECTOR_STEP/6400000] timers 1
+> move 0 24,-36
+  down Keyevent:19/5000000 swipe
+> up 0
+  up Keyevent:19/5000000 []
+  = mods [] timers 0
+> down 0 studio_sector_step
+  down Event:STUDIO_SECTOR_STEP/6400000
+  = mods [Event:STUDIO_SECTOR_STEP/6400000] timers 1
+> move 0 36,-24
+  down Keyevent:22/7000000 swipe
+> up 0
+  up Keyevent:22/7000000 []
+  = mods [] timers 0
+> down 0 studio_sector_step
+  down Event:STUDIO_SECTOR_STEP/6400000
+  = mods [Event:STUDIO_SECTOR_STEP/6400000] timers 1
+> move 0 50,-10
+  down Keyevent:22/7000000 swipe
+> up 0
+  up Keyevent:22/7000000 []
+  = mods [] timers 0
+> down 0 studio_sector_step
+  down Event:STUDIO_SECTOR_STEP/6400000
+  = mods [Event:STUDIO_SECTOR_STEP/6400000] timers 1
+> move 0 50,10
+  down Keyevent:22/7000000 swipe
+> up 0
+  up Keyevent:22/7000000 []
+  = mods [] timers 0
+> down 0 studio_sector_step
+  down Event:STUDIO_SECTOR_STEP/6400000
+  = mods [Event:STUDIO_SECTOR_STEP/6400000] timers 1
+> move 0 36,24
+  down Keyevent:22/7000000 swipe
+> up 0
+  up Keyevent:22/7000000 []
+  = mods [] timers 0
+> down 0 studio_sector_step
+  down Event:STUDIO_SECTOR_STEP/6400000
+  = mods [Event:STUDIO_SECTOR_STEP/6400000] timers 1
+> move 0 24,36
+  down Keyevent:20/5000000 swipe
+> up 0
+  up Keyevent:20/5000000 []
+  = mods [] timers 0
+> down 0 studio_sector_step
+  down Event:STUDIO_SECTOR_STEP/6400000
+  = mods [Event:STUDIO_SECTOR_STEP/6400000] timers 1
+> move 0 10,50
+  down Keyevent:20/5000000 swipe
+> up 0
+  up Keyevent:20/5000000 []
+  = mods [] timers 0
+> down 0 studio_sector_step
+  down Event:STUDIO_SECTOR_STEP/6400000
+  = mods [Event:STUDIO_SECTOR_STEP/6400000] timers 1
+> move 0 -10,50
+  down Keyevent:20/5000000 swipe
+> up 0
+  up Keyevent:20/5000000 []
+  = mods [] timers 0
+> down 0 studio_sector_step
+  down Event:STUDIO_SECTOR_STEP/6400000
+  = mods [Event:STUDIO_SECTOR_STEP/6400000] timers 1
+> move 0 -24,36
+  down Keyevent:20/5000000 swipe
+> up 0
+  up Keyevent:20/5000000 []
+  = mods [] timers 0
+> down 0 studio_sector_step
+  down Event:STUDIO_SECTOR_STEP/6400000
+  = mods [Event:STUDIO_SECTOR_STEP/6400000] timers 1
+> move 0 -36,24
+  down Keyevent:21/7000000 swipe
+> up 0
+  up Keyevent:21/7000000 []
+  = mods [] timers 0
+> down 0 studio_sector_step
+  down Event:STUDIO_SECTOR_STEP/6400000
+  = mods [Event:STUDIO_SECTOR_STEP/6400000] timers 1
+> move 0 -50,10
+  down Keyevent:21/7000000 swipe
+> up 0
+  up Keyevent:21/7000000 []
+  = mods [] timers 0
+> down 0 studio_sector_step
+  down Event:STUDIO_SECTOR_STEP/6400000
+  = mods [Event:STUDIO_SECTOR_STEP/6400000] timers 1
+> move 0 -50,-10
+  down Keyevent:21/7000000 swipe
+> up 0
+  up Keyevent:21/7000000 []
+  = mods [] timers 0
+> down 0 studio_sector_step
+  down Event:STUDIO_SECTOR_STEP/6400000
+  = mods [Event:STUDIO_SECTOR_STEP/6400000] timers 1
+> move 0 -36,-24
+  down Keyevent:21/7000000 swipe
+> up 0
+  up Keyevent:21/7000000 []
+  = mods [] timers 0
+> down 0 studio_sector_step
+  down Event:STUDIO_SECTOR_STEP/6400000
+  = mods [Event:STUDIO_SECTOR_STEP/6400000] timers 1
+> move 0 -24,-36
+  down Keyevent:19/5000000 swipe
+> up 0
+  up Keyevent:19/5000000 []
+  = mods [] timers 0
+> down 0 studio_sector_step
+  down Event:STUDIO_SECTOR_STEP/6400000
+  = mods [Event:STUDIO_SECTOR_STEP/6400000] timers 1
+> move 0 -10,-50
+  down Keyevent:19/5000000 swipe
+> up 0
+  up Keyevent:19/5000000 []
+  = mods [] timers 0
+
+== swipe out and stay, then lift
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 36,-24
+  down Char:3/0 swipe
+> move 0 72,-48
+> up 0
+  up Char:3/0 []
+  = mods [] timers 0
+
+== hold repeats the key
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> wait 599
+> wait 1
+  hold Char:e/0 []
+> wait 65
+  hold Char:e/0 []
+> wait 130
+  hold Char:e/0 []
+  hold Char:e/0 []
+> up 0
+  up Char:e/0 []
+  = mods [] timers 0
+> wait 1000
+
+== hold backspace, lifted between two repeats
+> down 0 backspace
+  down Editing:BACKSPACE/5000000
+  = mods [Editing:BACKSPACE/5000000] timers 1
+> wait 700
+  hold Editing:BACKSPACE/5000000 []
+  hold Editing:BACKSPACE/5000000 []
+> up 0
+  up Editing:BACKSPACE/5000000 []
+  = mods [] timers 0
+> wait 200
+
+== swipe then hold repeats the swiped key
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 36,-24
+  down Char:3/0 swipe
+> wait 600
+  hold Char:3/0 []
+> wait 65
+  hold Char:3/0 []
+> up 0
+  up Char:3/0 []
+  = mods [] timers 0
+
+== key repeat off: hold opens the key editor
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> wait 600
+  longhold Char:e/0 editor
+  flags
+> up 0
+  = mods [] timers 0
+> wait 1000
+
+== key repeat off, editor not opening: nothing repeats
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> wait 600
+  longhold Char:e/0 ignored
+> wait 200
+> up 0
+  up Char:e/0 []
+  = mods [] timers 0
+
+== key repeat off: a swiped key is not edited
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 36,-24
+  down Char:3/0 swipe
+> wait 800
+> up 0
+  up Char:3/0 []
+  = mods [] timers 0
+
+== shift latches for one letter
+> down 0 shift
+  down Modifier:SHIFT/5700000
+  = mods [Modifier:SHIFT/5700000] timers 1
+> up 0
+  flags
+  = mods [Modifier:SHIFT/5700000] timers 0
+> down 0 e
+  down Char:E/0
+  = mods [Modifier:SHIFT/5700000 Char:E/0] timers 1
+> up 0
+  up Char:E/0 [Modifier:SHIFT/5700000]
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> up 0
+  up Char:e/0 []
+  = mods [] timers 0
+
+== shift latched: swipes are shifted too
+> down 0 shift
+  down Modifier:SHIFT/5700000
+  = mods [Modifier:SHIFT/5700000] timers 1
+> up 0
+  flags
+  = mods [Modifier:SHIFT/5700000] timers 0
+> down 0 e
+  down Char:E/0
+  = mods [Modifier:SHIFT/5700000 Char:E/0] timers 1
+> move 0 36,-24
+  down Char:3/0 swipe
+> up 0
+  up Char:3/0 [Modifier:SHIFT/5700000]
+  = mods [] timers 0
+> down 0 shift
+  down Modifier:SHIFT/5700000
+  = mods [Modifier:SHIFT/5700000] timers 1
+> up 0
+  flags
+  = mods [Modifier:SHIFT/5700000] timers 0
+> down 0 .
+  down Char:./0
+  = mods [Modifier:SHIFT/5700000 Char:./0] timers 1
+> move 0 10,-50
+  down Char:?/0 swipe
+> up 0
+  up Char:?/0 [Modifier:SHIFT/5700000]
+  = mods [] timers 0
+
+== shift tapped twice locks, a third tap unlocks
+> down 0 shift
+  down Modifier:SHIFT/5700000
+  = mods [Modifier:SHIFT/5700000] timers 1
+> up 0
+  flags
+  = mods [Modifier:SHIFT/5700000] timers 0
+> down 0 shift
+  down Modifier:SHIFT/5700000
+  = mods [Modifier:SHIFT/5700000] timers 1
+> up 0
+  flags
+  = mods [Modifier:SHIFT/5700000] timers 0
+> down 0 e
+  down Char:E/0
+  = mods [Modifier:SHIFT/5700000 Char:E/0] timers 1
+> up 0
+  up Char:E/0 [Modifier:SHIFT/5700000]
+  = mods [Modifier:SHIFT/5700000] timers 0
+> down 0 e
+  down Char:E/0
+  = mods [Modifier:SHIFT/5700000 Char:E/0] timers 1
+> up 0
+  up Char:E/0 [Modifier:SHIFT/5700000]
+  = mods [Modifier:SHIFT/5700000] timers 0
+> down 0 shift
+  down Modifier:SHIFT/5700000
+  = mods [Modifier:SHIFT/5700000] timers 1
+> up 0
+  up Modifier:SHIFT/5700000 [Modifier:SHIFT/5700000]
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> up 0
+  up Char:e/0 []
+  = mods [] timers 0
+
+== double-tap lock off: the second tap unlatches
+> down 0 shift
+  down Modifier:SHIFT/5700000
+  = mods [Modifier:SHIFT/5700000] timers 1
+> up 0
+  flags
+  = mods [Modifier:SHIFT/5700000] timers 0
+> down 0 shift
+  down Modifier:SHIFT/5700000
+  = mods [Modifier:SHIFT/5700000] timers 1
+> up 0
+  up Modifier:SHIFT/5700000 [Modifier:SHIFT/5700000]
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> up 0
+  up Char:e/0 []
+  = mods [] timers 0
+
+== holding shift locks it
+> down 0 shift
+  down Modifier:SHIFT/5700000
+  = mods [Modifier:SHIFT/5700000] timers 1
+> wait 600
+  flags vibrate
+> up 0
+  flags
+  = mods [Modifier:SHIFT/5700000] timers 0
+> down 0 e
+  down Char:E/0
+  = mods [Modifier:SHIFT/5700000 Char:E/0] timers 1
+> up 0
+  up Char:E/0 [Modifier:SHIFT/5700000]
+  = mods [Modifier:SHIFT/5700000] timers 0
+> down 0 e
+  down Char:E/0
+  = mods [Modifier:SHIFT/5700000 Char:E/0] timers 1
+> up 0
+  up Char:E/0 [Modifier:SHIFT/5700000]
+  = mods [Modifier:SHIFT/5700000] timers 0
+> down 0 shift
+  down Modifier:SHIFT/5700000
+  = mods [Modifier:SHIFT/5700000] timers 1
+> up 0
+  up Modifier:SHIFT/5700000 [Modifier:SHIFT/5700000]
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> up 0
+  up Char:e/0 []
+  = mods [] timers 0
+
+== shift held while another finger types
+> down 0 shift
+  down Modifier:SHIFT/5700000
+  = mods [Modifier:SHIFT/5700000] timers 1
+> down 1 e
+  down Char:E/0
+  = mods [Modifier:SHIFT/5700000 Char:E/0] timers 2
+> up 1
+  up Char:E/0 [Modifier:SHIFT/5700000]
+  = mods [Modifier:SHIFT/5700000] timers 1
+> down 1 s
+  down Char:S/0
+  = mods [Modifier:SHIFT/5700000 Char:S/0] timers 2
+> up 1
+  up Char:S/0 [Modifier:SHIFT/5700000]
+  = mods [Modifier:SHIFT/5700000] timers 1
+> up 0
+  up Modifier:SHIFT/5700000 []
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> up 0
+  up Char:e/0 []
+  = mods [] timers 0
+
+== two fingers rolling over two letters
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> down 1 s
+  down Char:s/0
+  = mods [Char:s/0 Char:e/0] timers 2
+> up 0
+  up Char:e/0 []
+  = mods [Char:s/0] timers 1
+> up 1
+  up Char:s/0 [Char:e/0]
+  = mods [] timers 0
+
+== shift latched, two letters rolled
+> down 0 shift
+  down Modifier:SHIFT/5700000
+  = mods [Modifier:SHIFT/5700000] timers 1
+> up 0
+  flags
+  = mods [Modifier:SHIFT/5700000] timers 0
+> down 0 e
+  down Char:E/0
+  = mods [Modifier:SHIFT/5700000 Char:E/0] timers 1
+> down 1 s
+  down Char:s/0
+  = mods [Modifier:SHIFT/5700000 Char:s/0 Char:E/0] timers 2
+> up 0
+  up Char:E/0 [Modifier:SHIFT/5700000]
+  = mods [Char:s/0] timers 1
+> up 1
+  up Char:s/0 [Char:E/0]
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> up 0
+  up Char:e/0 []
+  = mods [] timers 0
+
+== symbols key swipes (undo, redo) and tap
+> down 0 il_symbols
+  down Event:STUDIO_SYMBOLS/6400000
+  = mods [Event:STUDIO_SYMBOLS/6400000] timers 1
+> move 0 -24,-36
+  down Event:STUDIO_UNDO/5400000 swipe
+> up 0
+  up Event:STUDIO_UNDO/5400000 []
+  = mods [] timers 0
+> down 0 il_symbols
+  down Event:STUDIO_SYMBOLS/6400000
+  = mods [Event:STUDIO_SYMBOLS/6400000] timers 1
+> move 0 36,-24
+  down Event:STUDIO_REDO/5400000 swipe
+> up 0
+  up Event:STUDIO_REDO/5400000 []
+  = mods [] timers 0
+> down 0 il_symbols
+  down Event:STUDIO_SYMBOLS/6400000
+  = mods [Event:STUDIO_SYMBOLS/6400000] timers 1
+> up 0
+  up Event:STUDIO_SYMBOLS/6400000 []
+  = mods [] timers 0
+
+== auto-capitalisation: a shift nobody pressed
+> fake shift latched=true lock=false
+  flags
+  flags
+  = mods [Modifier:SHIFT/5700000] timers 0
+> down 0 e
+  down Char:E/0
+  = mods [Modifier:SHIFT/5700000 Char:E/0] timers 1
+> up 0
+  up Char:E/0 [Modifier:SHIFT/5700000]
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> up 0
+  up Char:e/0 []
+  = mods [] timers 0
+> fake shift latched=true lock=false
+  flags
+  flags
+  = mods [Modifier:SHIFT/5700000] timers 0
+> down 0 shift
+  down Modifier:SHIFT/5700000
+  = mods [Modifier:SHIFT/5700000] timers 1
+> up 0
+  up Modifier:SHIFT/5700000 [Modifier:SHIFT/5700000]
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> up 0
+  up Char:e/0 []
+  = mods [] timers 0
+> fake shift latched=true lock=true
+  flags
+  flags
+  = mods [Modifier:SHIFT/5700000] timers 0
+> down 0 e
+  down Char:E/0
+  = mods [Modifier:SHIFT/5700000 Char:E/0] timers 1
+> up 0
+  up Char:E/0 [Modifier:SHIFT/5700000]
+  = mods [Modifier:SHIFT/5700000] timers 0
+> fake shift latched=false lock=true
+  flags
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> up 0
+  up Char:e/0 []
+  = mods [] timers 0
+> down 0 shift
+  down Modifier:SHIFT/5700000
+  = mods [Modifier:SHIFT/5700000] timers 1
+> up 0
+  flags
+  = mods [Modifier:SHIFT/5700000] timers 0
+> fake shift latched=false lock=false
+  = mods [Modifier:SHIFT/5700000] timers 0
+> down 0 e
+  down Char:E/0
+  = mods [Modifier:SHIFT/5700000 Char:E/0] timers 1
+> up 0
+  up Char:E/0 [Modifier:SHIFT/5700000]
+  = mods [] timers 0
+
+== slide on space
+> down 0 space
+  down Editing:SPACE_BAR/7800000
+  = mods [Editing:SPACE_BAR/7800000] timers 1
+> move 0 26,5
+  down Slider:Cursor_right/5400000 swipe
+> move 0 45,0
+> wait 20
+> move 0 60,0
+> wait 20
+> move 0 90,0
+  hold Slider:Cursor_right/5400000 by 3 []
+> wait 20
+> move 0 150,0
+  hold Slider:Cursor_right/5400000 by 17 []
+> wait 5
+> move 0 300,0
+  hold Slider:Cursor_right/5400000 by 56 []
+> wait 100
+> move 0 280,0
+  hold Slider:Cursor_right/5400000 by -7 []
+> wait 20
+> move 0 200,0
+  hold Slider:Cursor_right/5400000 by -16 []
+> down 1 e
+  = mods [Slider:Cursor_right/5400000] timers 0
+> up 1
+  = mods [Slider:Cursor_right/5400000] timers 0
+> wait 700
+> up 0
+  flags
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> up 0
+  up Char:e/0 []
+  = mods [] timers 0
+
+== slide on space keeps a latched shift
+> down 0 shift
+  down Modifier:SHIFT/5700000
+  = mods [Modifier:SHIFT/5700000] timers 1
+> up 0
+  flags
+  = mods [Modifier:SHIFT/5700000] timers 0
+> down 0 space
+  down Editing:SPACE_BAR/7800000
+  = mods [Editing:SPACE_BAR/7800000 Modifier:SHIFT/5700000] timers 1
+> move 0 26,5
+  down Slider:Cursor_right/5400000 swipe
+> move 0 80,0
+  hold Slider:Cursor_right/5400000 by 2 [Modifier:SHIFT/5700000]
+> wait 20
+> move 0 120,0
+  hold Slider:Cursor_right/5400000 by 12 [Modifier:SHIFT/5700000]
+> up 0
+  flags
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> up 0
+  up Char:e/0 []
+  = mods [] timers 0
+
+== sliders: left, up, down, and with ctrl held
+> down 0 space
+  down Editing:SPACE_BAR/7800000
+  = mods [Editing:SPACE_BAR/7800000] timers 1
+> move 0 -26,-5
+  down Slider:Cursor_left/5400000 swipe
+> move 0 -80,0
+  hold Slider:Cursor_left/5400000 by 2 []
+> wait 20
+> move 0 -140,0
+  hold Slider:Cursor_left/5400000 by 18 []
+> up 0
+  flags
+  = mods [] timers 0
+> down 0 space
+  down Editing:SPACE_BAR/7800000
+  = mods [Editing:SPACE_BAR/7800000] timers 1
+> move 0 5,-26
+  down Slider:Cursor_up/5400000 swipe
+> move 0 0,-80
+  hold Slider:Cursor_up/5400000 by 1 []
+> wait 20
+> move 0 0,-200
+  hold Slider:Cursor_up/5400000 by 18 []
+> up 0
+  flags
+  = mods [] timers 0
+> down 0 space
+  down Editing:SPACE_BAR/7800000
+  = mods [Editing:SPACE_BAR/7800000] timers 1
+> move 0 -5,26
+  down Slider:Cursor_down/5400000 swipe
+> move 0 0,80
+  hold Slider:Cursor_down/5400000 by 1 []
+> wait 20
+> move 0 0,200
+  hold Slider:Cursor_down/5400000 by 18 []
+> up 0
+  flags
+  = mods [] timers 0
+> down 0 ctrl
+  down Modifier:CTRL/6500000
+  = mods [Modifier:CTRL/6500000] timers 1
+> up 0
+  flags
+  = mods [Modifier:CTRL/6500000] timers 0
+> down 0 space
+  down Keyevent:62/7800000
+  = mods [Modifier:CTRL/6500000 Keyevent:62/7800000] timers 1
+> move 0 26,5
+  down Slider:Cursor_right/5400000 swipe
+> move 0 80,0
+> wait 20
+> move 0 300,0
+  hold Slider:Cursor_right/5400000 by 16 [Modifier:CTRL/6500000]
+> up 0
+  flags
+  = mods [] timers 0
+
+== a slider is taken only near its direction
+> down 0 space
+  down Editing:SPACE_BAR/7800000
+  = mods [Editing:SPACE_BAR/7800000] timers 1
+> move 0 10,-50
+> up 0
+  up Editing:SPACE_BAR/7800000 []
+  = mods [] timers 0
+> down 0 space
+  down Editing:SPACE_BAR/7800000
+  = mods [Editing:SPACE_BAR/7800000] timers 1
+> move 0 24,-36
+> up 0
+  up Editing:SPACE_BAR/7800000 []
+  = mods [] timers 0
+> down 0 space
+  down Editing:SPACE_BAR/7800000
+  = mods [Editing:SPACE_BAR/7800000] timers 1
+> move 0 36,-24
+  down Slider:Cursor_right/5400000 swipe
+> up 0
+  flags
+  = mods [] timers 0
+> down 0 space
+  down Editing:SPACE_BAR/7800000
+  = mods [Editing:SPACE_BAR/7800000] timers 1
+> move 0 36,24
+  down Slider:Cursor_right/5400000 swipe
+> up 0
+  flags
+  = mods [] timers 0
+> down 0 space
+  down Editing:SPACE_BAR/7800000
+  = mods [Editing:SPACE_BAR/7800000] timers 1
+> move 0 24,36
+> up 0
+  up Editing:SPACE_BAR/7800000 []
+  = mods [] timers 0
+> down 0 space
+  down Editing:SPACE_BAR/7800000
+  = mods [Editing:SPACE_BAR/7800000] timers 1
+> move 0 10,50
+> up 0
+  up Editing:SPACE_BAR/7800000 []
+  = mods [] timers 0
+> down 0 space
+  down Editing:SPACE_BAR/7800000
+  = mods [Editing:SPACE_BAR/7800000] timers 1
+> move 0 -50,-10
+> up 0
+  up Editing:SPACE_BAR/7800000 []
+  = mods [] timers 0
+
+== round trip: out and back to the middle
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 36,-24
+  down Char:3/0 swipe
+> move 0 0,0
+> up 0
+  up Keyevent:133/4000000 []
+  = mods [] timers 0
+> down 0 .
+  down Char:./0
+  = mods [Char:./0] timers 1
+> move 0 10,-50
+  down Char:?/0 swipe
+> move 0 0,0
+> up 0
+  up Char:¿/0 []
+  = mods [] timers 0
+> down 0 s
+  down Char:s/0
+  = mods [Char:s/0] timers 1
+> move 0 36,-24
+> move 0 0,0
+> up 0
+  up null []
+  = mods [] timers 0
+
+== circle, clockwise
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 10,-50
+  down Char:3/0 swipe
+> move 0 24,-36
+> move 0 36,-24
+  flags vibrate
+> move 0 50,10
+> move 0 -10,50
+> move 0 -50,-10
+> up 0
+  up Char:E/0 []
+  = mods [] timers 0
+
+== circle ending in the middle
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 10,-50
+  down Char:3/0 swipe
+> move 0 50,-10
+  flags vibrate
+> move 0 24,36
+> move 0 0,0
+> up 0
+  up Char:E/0 []
+  = mods [] timers 0
+
+== circle that turns back keeps the circle's key
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 10,-50
+  down Char:3/0 swipe
+> move 0 50,-10
+  flags vibrate
+> move 0 24,36
+> move 0 50,10
+  flags vibrate
+> move 0 -10,50
+> up 0
+  up Char:E/0 []
+  = mods [] timers 0
+
+== anticircle
+> down 0 a
+  down Char:a/0
+  = mods [Char:a/0] timers 1
+> move 0 10,-50
+  down Char:1/0 swipe
+> move 0 -24,-36
+  flags vibrate
+> move 0 -50,10
+> move 0 -10,50
+> up 0
+  up Char:b/0 []
+  = mods [] timers 0
+> down 0 a
+  down Char:a/0
+  = mods [Char:a/0] timers 1
+> move 0 10,-50
+  down Char:1/0 swipe
+> move 0 50,-10
+  flags vibrate
+> move 0 24,36
+> up 0
+  up Char:A/0 []
+  = mods [] timers 0
+
+== circle sensitivity 4: a small turn stays a swipe
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 36,-24
+  down Char:3/0 swipe
+> move 0 36,24
+> up 0
+  up Char:3/0 []
+  = mods [] timers 0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> move 0 36,-24
+  down Char:3/0 swipe
+> move 0 24,36
+  flags vibrate
+> up 0
+  up Char:E/0 []
+  = mods [] timers 0
+
+== circle then hold: repeats, the timer restarted by the turn
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> wait 400
+> move 0 10,-50
+  down Char:3/0 swipe
+> wait 100
+> move 0 50,-10
+  flags vibrate
+> wait 599
+> wait 1
+  hold Char:E/0 []
+> wait 65
+  hold Char:E/0 []
+> up 0
+  up Char:E/0 []
+  = mods [] timers 0
+
+== hold changes the key: input method and voice choosers
+> down 0 change_method
+  down Event:CHANGE_METHOD_PICKER/7400000
+  = mods [Event:CHANGE_METHOD_PICKER/7400000] timers 1
+> wait 600
+> wait 600
+> up 0
+  up Event:CHANGE_METHOD_PICKER/7400000 []
+  = mods [] timers 0
+> down 0 change_method
+  down Event:CHANGE_METHOD_PICKER/7400000
+  = mods [Event:CHANGE_METHOD_PICKER/7400000] timers 1
+> move 0 36,-24
+  down Event:SWITCH_VOICE_TYPING/7400000 swipe
+> wait 600
+  down Event:SWITCH_VOICE_TYPING_CHOOSER/7400000 swipe
+> up 0
+  up Event:SWITCH_VOICE_TYPING_CHOOSER/7400000 []
+  = mods [] timers 0
+
+== cancel drops everything, latched keys too
+> down 0 shift
+  down Modifier:SHIFT/5700000
+  = mods [Modifier:SHIFT/5700000] timers 1
+> up 0
+  flags
+  = mods [Modifier:SHIFT/5700000] timers 0
+> down 0 e
+  down Char:E/0
+  = mods [Modifier:SHIFT/5700000 Char:E/0] timers 1
+> wait 100
+> cancel
+  flags vibrate
+  = mods [] timers 0
+> wait 1000
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> up 0
+  up Char:e/0 []
+  = mods [] timers 0
+
+== a finger nobody saw going down
+> up 3
+  = mods [] timers 0
+> move 3 50,0
+> down 0 e
+  down Char:e/0
+  = mods [Char:e/0] timers 1
+> up 0
+  up Char:e/0 []
+  = mods [] timers 0

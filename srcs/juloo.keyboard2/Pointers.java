@@ -11,7 +11,7 @@ import java.util.NoSuchElementException;
  * Manage pointers (fingers) on the screen and long presses.
  * Call back to IPointerEventHandler.
  */
-public final class Pointers implements Handler.Callback
+public final class Pointers
 {
   public static final int FLAG_P_LATCHABLE = 1;
   public static final int FLAG_P_LATCHED = (1 << 1);
@@ -24,16 +24,26 @@ public final class Pointers implements Handler.Callback
   /** Can't be locked, even when long pressing. */
   public static final int FLAG_P_CANT_LOCK = (1 << 7);
 
-  private Handler _longpress_handler;
+  private Timers _timers;
   private ArrayList<Pointer> _ptrs = new ArrayList<Pointer>();
   private IPointerEventHandler _handler;
-  private Config _config;
+  private Settings _config;
 
   public Pointers(IPointerEventHandler h, Config c)
   {
-    _longpress_handler = new Handler(this);
     _handler = h;
-    _config = c;
+    _config = new ConfigSettings(c);
+    _timers = new HandlerTimers();
+  }
+
+  /** il-011: the same touch handling without Android's [Handler] and
+      [Config], so recorded touches can be replayed in tests. [t] must call
+      [on_timer] when a timer is due. */
+  public Pointers(IPointerEventHandler h, Settings s, Timers t)
+  {
+    _handler = h;
+    _config = s;
+    _timers = t;
   }
 
   /** Return the list of modifiers currently activated. */
@@ -278,7 +288,7 @@ public final class Pointers implements Handler.Callback
     float dy = y - ptr.downY;
 
     float dist = Math.abs(dx) + Math.abs(dy);
-    if (dist < _config.swipe_dist_px)
+    if (dist < _config.swipe_dist_px())
     {
       // Pointer is still on the center.
       if (ptr.gesture == null || !ptr.gesture.is_in_progress())
@@ -314,7 +324,8 @@ public final class Pointers implements Handler.Callback
         }
 
       }
-      else if (ptr.gesture.changed_direction(direction))
+      else if (ptr.gesture.changed_direction(direction,
+            _config.circle_sensitivity()))
       { // Gesture changed state
         if (!ptr.gesture.is_in_progress())
         { // Gesture ended
@@ -393,13 +404,12 @@ public final class Pointers implements Handler.Callback
 
   // Key repeat
 
-  /** Message from [_longpress_handler]. */
-  @Override
-  public boolean handleMessage(Message msg)
+  /** A timer started with [Timers.start] is due. */
+  public boolean on_timer(int what)
   {
     for (Pointer ptr : _ptrs)
     {
-      if (ptr.timeoutWhat == msg.what)
+      if (ptr.timeoutWhat == what)
       {
         handleLongPress(ptr);
         return true;
@@ -414,12 +424,12 @@ public final class Pointers implements Handler.Callback
   {
     int what = (uniqueTimeoutWhat++);
     ptr.timeoutWhat = what;
-    _longpress_handler.sendEmptyMessageDelayed(what, _config.longPressTimeout);
+    _timers.start(what, _config.longPressTimeout());
   }
 
   private void stopLongPress(Pointer ptr)
   {
-    _longpress_handler.removeMessages(ptr.timeoutWhat);
+    _timers.stop(ptr.timeoutWhat);
   }
 
   private void restartLongPress(Pointer ptr)
@@ -443,7 +453,7 @@ public final class Pointers implements Handler.Callback
       return;
     // Studio: with key repeat off, holding a key (not swiping) opens it in
     // Studio's key editor; the key isn't typed.
-    if (!_config.keyrepeat_enabled && ptr.gesture == null
+    if (!_config.keyrepeat_enabled() && ptr.gesture == null
         && !ptr.hasFlagsAny(FLAG_P_SLIDING) && _handler.onPointerLongHold(ptr.key))
     {
       removePtr(ptr);
@@ -462,11 +472,10 @@ public final class Pointers implements Handler.Callback
     if (kv.hasFlagsAny(KeyValue.FLAG_SPECIAL))
       return;
     // For every other keys, key-repeat
-    if (_config.keyrepeat_enabled)
+    if (_config.keyrepeat_enabled())
     {
       _handler.onPointerHold(kv, ptr.modifiers);
-      _longpress_handler.sendEmptyMessageDelayed(ptr.timeoutWhat,
-          _config.longPressInterval);
+      _timers.start(ptr.timeoutWhat, _config.longPressInterval());
     }
   }
 
@@ -495,7 +504,7 @@ public final class Pointers implements Handler.Callback
         flags |= FLAG_P_CLEAR_LATCHED | FLAG_P_CANT_LOCK;
       flags |= FLAG_P_LATCHABLE;
     }
-    if (_config.double_tap_lock_shift &&
+    if (_config.double_tap_lock_shift() &&
         kv.hasFlagsAny(KeyValue.FLAG_DOUBLE_TAP_LOCK))
       flags |= FLAG_P_DOUBLE_TAP_LOCK;
     return flags;
@@ -633,11 +642,11 @@ public final class Pointers implements Handler.Callback
       float travelled = Math.abs(x - last_x) + Math.abs(y - last_y);
       if (last_move_ms == -1)
       {
-        if (travelled < (_config.swipe_dist_px + _config.slide_step_px))
+        if (travelled < (_config.swipe_dist_px() + _config.slide_step_px()))
           return;
-        last_move_ms = System.currentTimeMillis();
+        last_move_ms = _timers.now_ms();
       }
-      float current_speed = speed / _config.slide_step_px;
+      float current_speed = speed / _config.slide_step_px();
       if (slider.isVertical()) {
         d += (y - last_y) * current_speed * direction_y * SPEED_VERTICAL_MULT;
       } else {
@@ -671,7 +680,7 @@ public final class Pointers implements Handler.Callback
         the noise. Sets [last_move_ms] and [last_pos]. */
     void update_speed(float travelled, float x, float y)
     {
-      long now = System.currentTimeMillis();
+      long now = _timers.now_ms();
       float instant_speed = Math.min(SPEED_MAX,
           travelled / (float)(now - last_move_ms) + 1.f);
       speed = speed + (instant_speed - speed) * SPEED_SMOOTHING;
@@ -809,6 +818,53 @@ public final class Pointers implements Handler.Callback
         }
       }
     }
+  }
+
+  /** il-011: what touch handling reads from the settings. Read on every use,
+      as settings change while the keyboard is up. */
+  public interface Settings
+  {
+    public float swipe_dist_px();
+    public float slide_step_px();
+    public long longPressTimeout();
+    public long longPressInterval();
+    public boolean keyrepeat_enabled();
+    public boolean double_tap_lock_shift();
+    public int circle_sensitivity();
+  }
+
+  /** il-011: the timers and the clock touch handling runs on. */
+  public interface Timers
+  {
+    /** Call [on_timer(what)] once, [delay_ms] from now. */
+    public void start(int what, long delay_ms);
+    /** Drop the pending timers started with [what]. */
+    public void stop(int what);
+    public long now_ms();
+  }
+
+  static final class ConfigSettings implements Settings
+  {
+    final Config _c;
+    ConfigSettings(Config c) { _c = c; }
+    public float swipe_dist_px() { return _c.swipe_dist_px; }
+    public float slide_step_px() { return _c.slide_step_px; }
+    public long longPressTimeout() { return _c.longPressTimeout; }
+    public long longPressInterval() { return _c.longPressInterval; }
+    public boolean keyrepeat_enabled() { return _c.keyrepeat_enabled; }
+    public boolean double_tap_lock_shift() { return _c.double_tap_lock_shift; }
+    public int circle_sensitivity() { return _c.circle_sensitivity; }
+  }
+
+  final class HandlerTimers implements Timers, Handler.Callback
+  {
+    final Handler _h = new Handler(this);
+    public void start(int what, long delay_ms)
+    { _h.sendEmptyMessageDelayed(what, delay_ms); }
+    public void stop(int what) { _h.removeMessages(what); }
+    public long now_ms() { return System.currentTimeMillis(); }
+    @Override
+    public boolean handleMessage(Message msg) { return on_timer(msg.what); }
   }
 
   public interface IPointerEventHandler

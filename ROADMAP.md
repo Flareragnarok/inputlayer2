@@ -119,8 +119,14 @@ Infrastructure:
 
 - **Remaster (il-011, owner 2026-12-16):** the same keyboard on its own
   core, in four parts (baseline, core, look, carry-over). Part A is
-  `doc/remaster-baseline.md`; no code changed yet. The scope is the VM
-  Claude's proposal until the owner has read it.
+  `doc/remaster-baseline.md`. Part B, started (owner: "you can go ahead"):
+  build 90 changes nothing to see; touch handling reads its settings and
+  timers through two small interfaces, so `TouchReplayTest` replays scripted
+  touches (taps, 16 swipe directions, holds, shift, slides, circles) and
+  compares what the core reports with build 89's record
+  (`test/juloo.keyboard2/touch_replay.txt`). Next in B: Input Layer's own
+  touch handling passing the same record. The scope is the VM Claude's
+  proposal until the owner has read it.
 
 - **quickedit : add row** (owner, 2026-11-06, "might, in the future"):
   quickedit : menu can add and remove keys, split and join rows, but not add

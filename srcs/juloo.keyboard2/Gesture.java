@@ -79,14 +79,14 @@ public final class Gesture
 
   /** The pointer changed direction. Return [true] if the gesture changed
       state and [get_gesture] return a different value. */
-  public boolean changed_direction(int direction)
+  public boolean changed_direction(int direction, int circle_sensitivity)
   {
     int d = dir_diff(current_dir, direction);
     boolean clockwise = d > 0;
     switch (state)
     {
       case Swiped:
-        if (Math.abs(d) < Config.globalConfig().circle_sensitivity)
+        if (Math.abs(d) < circle_sensitivity)
           return false;
         // Start a rotation
         state = (clockwise) ?
