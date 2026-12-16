@@ -117,6 +117,11 @@ Infrastructure:
 
 ## Next
 
+- **Remaster (il-011, owner 2026-12-16):** the same keyboard on its own
+  core, in four parts (baseline, core, look, carry-over). Part A is
+  `doc/remaster-baseline.md`; no code changed yet. The scope is the VM
+  Claude's proposal until the owner has read it.
+
 - **quickedit : add row** (owner, 2026-11-06, "might, in the future"):
   quickedit : menu can add and remove keys, split and join rows, but not add
   a new empty row; the layout editor has + row above / below already.
