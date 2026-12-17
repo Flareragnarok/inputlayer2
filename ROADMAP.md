@@ -103,6 +103,9 @@ Infrastructure:
   every key picker; every Unicode block, search by character, code or name.
   Build 88: one grid table like the code charts, with a block jump.
   Build 91 (il-012): the last column picks; the slider has its own gutter.
+- Pull to resize (il-013, build 92): with the quickedit on a layer, pull a
+  key right / left for its width, a row, bar or the whole keyboard up / down
+  for its height.
 - Corruptions (il-010, build 89): your own combining marks, picked in the
   code table, as Verse looks in the Marks nest (`corruption` modules).
 - Quick names (il-008): every action is a quick, named by function

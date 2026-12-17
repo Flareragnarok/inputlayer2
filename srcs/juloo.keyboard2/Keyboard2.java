@@ -224,6 +224,16 @@ public class Keyboard2 extends InputMethodService
             return _quicksbar.focusing() && !on_view(_quicksbar.quick_edit_view(), ev);
           }
           public void tapped(float x, float y) { focus_tapped(x, y); }
+          // Pulling what was grabbed resizes it (il-013).
+          public void drag_started(float x, float y)
+          {
+            focus_tapped(x, y);
+            _quicksbar.drag_started();
+          }
+          public void dragged(float dx, float dy)
+          {
+            _quicksbar.dragged(dx, dy, _keyboard_layout_view.studio_key_unit());
+          }
         });
     _keyboard_container_view.findViewById(R.id.corner_clipboard)
       .setOnClickListener(new View.OnClickListener() {

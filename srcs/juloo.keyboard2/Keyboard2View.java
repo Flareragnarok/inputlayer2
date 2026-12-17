@@ -102,6 +102,9 @@ public class Keyboard2View extends View
     invalidate();
   }
 
+  /** Studio: the width of one key unit, in pixels. */
+  public float studio_key_unit() { return _keyWidth; }
+
   /** Studio: the row at [y] (view coordinates), [-1] if none. */
   public int studio_row_at(float y)
   {

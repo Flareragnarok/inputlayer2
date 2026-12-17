@@ -7,7 +7,7 @@ import android.widget.LinearLayout;
 
 /** The keyboard's stack of parts. While the quickedit is focusing, it takes
     the taps meant for the parts (they select instead of typing), except on
-    the quickedit itself. */
+    the quickedit itself, and the drags that resize them (il-013). */
 public class FocusLayout extends LinearLayout
 {
   public interface Catcher
@@ -16,10 +16,16 @@ public class FocusLayout extends LinearLayout
     boolean catches(MotionEvent ev);
     /** A tap at [x], [y] (this view's coordinates). */
     void tapped(float x, float y);
+    /** A drag starts at [x], [y]: what is there is selected. */
+    void drag_started(float x, float y);
+    /** The drag has gone [dx], [dy] pixels from where it started. */
+    void dragged(float dx, float dy);
   }
 
   Catcher _catcher = null;
   boolean _caught = false;
+  boolean _dragging = false;
+  float _down_x, _down_y;
 
   public FocusLayout(Context ctx, AttributeSet attrs)
   {
@@ -41,13 +47,36 @@ public class FocusLayout extends LinearLayout
   {
     if (!_caught)
       return super.onTouchEvent(ev);
-    if (ev.getActionMasked() == MotionEvent.ACTION_UP)
+    switch (ev.getActionMasked())
     {
-      _caught = false;
-      _catcher.tapped(ev.getX(), ev.getY());
+      case MotionEvent.ACTION_DOWN:
+        _dragging = false;
+        _down_x = ev.getX();
+        _down_y = ev.getY();
+        break;
+      case MotionEvent.ACTION_MOVE:
+        float dx = ev.getX() - _down_x, dy = ev.getY() - _down_y;
+        if (!_dragging)
+        {
+          int slop = android.view.ViewConfiguration.get(getContext()).getScaledTouchSlop();
+          if (dx * dx + dy * dy < slop * slop)
+            break;
+          _dragging = true;
+          _catcher.drag_started(_down_x, _down_y);
+        }
+        _catcher.dragged(dx, dy);
+        break;
+      case MotionEvent.ACTION_UP:
+        _caught = false;
+        if (!_dragging)
+          _catcher.tapped(ev.getX(), ev.getY());
+        _dragging = false;
+        break;
+      case MotionEvent.ACTION_CANCEL:
+        _caught = false;
+        _dragging = false;
+        break;
     }
-    else if (ev.getActionMasked() == MotionEvent.ACTION_CANCEL)
-      _caught = false;
     return true;
   }
 }

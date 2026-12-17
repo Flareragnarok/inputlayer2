@@ -388,10 +388,10 @@ public class Quicksbar extends FrameLayout implements Quick.Host
          LAYER_COMPONENTS = 3, LAYER_ITEMS = 4;
   static final String[] LAYER_LABELS = { "", "all", "bars", "rows", "keys" };
   static final String[] LAYER_HINTS = { "",
-    "Whole keyboard: ↑ ↓ resize everything",
-    "Bars: tap one, then ↑ ↓ size, ← → order",
-    "Rows: tap a row, then ↑ ↓ height, ← → order, ↗ more",
-    "Keys: tap one, then ↑ ↓ width, ← → order, ↗ more" };
+    "Whole keyboard: pull it up or down, or ↑ ↓, to resize everything",
+    "Bars: pull one up or down to size it, or tap it, then ↑ ↓ size, ← → order",
+    "Rows: pull a row up or down to size it, or tap it, then ↑ ↓ height, ← → order, ↗ more",
+    "Keys: pull a key right or left to size it, or tap it, then ↑ ↓ width, ← → order, ↗ more" };
   /** Item sizes: the space comes from the whole row (else from the key next
       to it). */
   public static final String KEY_SIZE_FROM_ROW = "studio_edit_size_from_row";
@@ -467,7 +467,10 @@ public class Quicksbar extends FrameLayout implements Quick.Host
           _target = TARGET_ROWS + row;
         }
         else
+        {
+          _sel_pos = -1;
           toast("Keys: only the keyboard's for now");
+        }
         break;
       default:
         return;
@@ -481,7 +484,7 @@ public class Quicksbar extends FrameLayout implements Quick.Host
     switch (_layer)
     {
       case LAYER_WHOLE: scale_all(bigger); return;
-      case LAYER_ITEMS: resize_key(bigger); return;
+      case LAYER_ITEMS: resize_key(bigger, false); return;
       case LAYER_BARS: case LAYER_COMPONENTS:
         if (_target < 0)
         {
@@ -532,8 +535,9 @@ public class Quicksbar extends FrameLayout implements Quick.Host
     }
   }
 
-  /** The whole keyboard bigger or smaller, the bars in proportion. */
-  void scale_all(boolean bigger)
+  /** The whole keyboard bigger or smaller, the bars in proportion; whether
+      it changed. */
+  boolean scale_all(boolean bigger)
   {
     ModuleStore store = new ModuleStore(_prefs);
     Module m = heights_module(store);
@@ -542,29 +546,33 @@ public class Quicksbar extends FrameLayout implements Quick.Host
       JSONObject r = Heights.scale_all(m == null ? new JSONObject() : m.json, bigger,
           _config.orientation_landscape, _config.keyboard_height_percent);
       if (r == null)
-        return;
+        return false;
       remember_undo(store);
       store.save((m == null) ? Module.create("changeheight", "quick", r) : new Module(r), true);
+      return true;
     }
     catch (Exception e)
     {
       Logs.exn("Quickedit scale", e);
+      return false;
     }
   }
 
   /** The selected key a quarter wider (narrower), the row keeping its
-      width: from the key next to it, or the whole row (menu). */
-  void resize_key(boolean bigger)
+      width: from the key next to it, or the whole row (menu). Whether it
+      changed; [quiet]: no toast when it can't. */
+  boolean resize_key(boolean bigger, boolean quiet)
   {
     if (_sel_pos < 0)
     {
-      toast(LAYER_HINTS[LAYER_ITEMS]);
-      return;
+      if (!quiet)
+        toast(LAYER_HINTS[LAYER_ITEMS]);
+      return false;
     }
     KeyboardData kw = _listener.shown_keyboard();
     if (kw == null || _sel_row >= kw.rows.size()
         || _sel_pos >= kw.rows.get(_sel_row).keys.size())
-      return;
+      return false;
     List<KeyboardData.Key> ks = kw.rows.get(_sel_row).keys;
     String layout = KeyMap.layout_key(kw);
     KeyMap km = keymap();
@@ -576,8 +584,9 @@ public class Quicksbar extends FrameLayout implements Quick.Host
         from_row, KeyMap.WIDTH_MIN, KeyMap.WIDTH_MAX);
     if (nw == null)
     {
-      toast(from_row ? "No room left in the row" : "No room: the key next to it is at its smallest (↗: size from the whole row)");
-      return;
+      if (!quiet)
+        toast(from_row ? "No room left in the row" : "No room: the key next to it is at its smallest (↗: size from the whole row)");
+      return false;
     }
     try
     {
@@ -588,16 +597,57 @@ public class Quicksbar extends FrameLayout implements Quick.Host
         if (nw[i] != w[i])
         {
           if (ks.get(i).keys[0] == null)
-            return; // An empty key: can't be named.
+            return false; // An empty key: can't be named.
           j = KeyMap.set_width(j, layout, km.id_of(layout, ks.get(i)), nw[i]);
         }
       remember_undo(store);
       store.save((m == null) ? Module.create("keymap", KeyEditor.NEW_MODULE, j) : new Module(j), true);
+      return true;
     }
     catch (Exception e)
     {
       Logs.exn("Quickedit width", e);
+      return false;
     }
+  }
+
+  /* Pulling (il-013): while focusing, a drag resizes what it starts on, as
+     the layer selects it: a key gets wider pulled right (narrower left),
+     the whole keyboard, a bar or a row taller pulled up (shorter down). The
+     size follows the finger by steps, one undo step per drag. */
+
+  /** Pixels of a height step. */
+  static final float PULL_DP = 12f;
+  /** Steps made by the drag in progress. */
+  int _pulled = 0;
+
+  public void drag_started()
+  {
+    _pulled = 0;
+    gesture_started();
+  }
+
+  /** The drag is [dx], [dy] pixels from where it started; [key_unit] is the
+      width of a key unit. */
+  public void dragged(float dx, float dy, float key_unit)
+  {
+    boolean keys = (_layer == LAYER_ITEMS);
+    if (keys ? _sel_pos < 0 : (_layer != LAYER_WHOLE && _target < 0))
+      return;
+    float step = keys ? WIDTH_STEP * key_unit
+      : PULL_DP * getResources().getDisplayMetrics().density;
+    if (step <= 0)
+      return;
+    int want = Math.round((keys ? dx : -dy) / step);
+    // One step per move: the next one reads the keyboard this one made.
+    if (want == _pulled)
+      return;
+    boolean bigger = want > _pulled;
+    boolean done = keys ? resize_key(bigger, true)
+      : (_layer == LAYER_WHOLE) ? scale_all(bigger) : change_height(bigger);
+    // At a limit, the finger's place is the new start: going back resizes
+    // at once.
+    _pulled = done ? _pulled + (bigger ? 1 : -1) : want;
   }
 
   /** The quickedit's ↗: what else can be done with the selection. */
@@ -823,7 +873,7 @@ public class Quicksbar extends FrameLayout implements Quick.Host
       active [changeheight] module or in a new one named "quick". The new
       value comes from the module only ([Heights.step]), and nothing is
       saved at the edge of a range. */
-  void change_height(boolean bigger)
+  boolean change_height(boolean bigger)
   {
     ModuleStore store = new ModuleStore(_prefs);
     Module m = store.active("changeheight");
@@ -835,14 +885,16 @@ public class Quicksbar extends FrameLayout implements Quick.Host
       JSONObject r = Heights.step(j, _target, bigger, _listener.keyboard_rows(),
           _config.orientation_landscape, _config.keyboard_height_percent);
       if (r == null)
-        return;
+        return false;
       remember_undo(store);
       Module nm = (m == null) ? Module.create("changeheight", "quick", r) : new Module(r);
       store.save(nm, true);
+      return true;
     }
     catch (Exception e)
     {
       Logs.exn("Quicksbar height", e);
+      return false;
     }
   }
 

@@ -23,7 +23,7 @@ The owner's terms (build 73); code, docs and chats use these.
 | **Quick suggestions** | the suggestions' language |
 | **Quick cursor** | in the center: ← → ↑ ↓ move the cursor |
 | **Quick language** | DE / FR / RU…: tap next language, ← previous, ↑ list, ↓ save the key arrangement as a layout, → pick a saved layout |
-| **Quickedit** ↕ | right end: tap cycles the **layer of focus** (whole keyboard → bars → components → items); tap an element to select it; ↑ ↓ size, ← → order, ↗ more, ↖ undo, ↙ undo all |
+| **Quickedit** ↕ | right end: tap cycles the **layer of focus** (whole keyboard → bars → components → items); tap an element to select it, or pull it to resize it; ↑ ↓ size, ← → order, ↗ more, ↖ undo, ↙ undo all |
 | **Layers of focus** | **whole** keyboard (everything in proportion) · **bars** (one part) · **components** (a keyboard row, or a bar) · **items** (one key) |
 | **Parts** | the stacked areas the quickedit works on: quicksbar, selection bar, suggestion bar, keyboard, edit strip |
 | **Edit mode** | the quickequip's tap: tapping a key opens the key editor |
@@ -154,6 +154,13 @@ items), the selected key in orange.
 | Bars | the bar taller / shorter | its place in the stack | – |
 | Components | the row taller / shorter | the row up / down (its height comes along) | add a key at the end · split the row in two · join with the row below · arrangement back to the layout's own |
 | Items | the key a quarter wider / narrower, **the row keeping its width**: the space comes from the key next to it, or from the whole row (each key gives in proportion to what it has above its smallest) | the key left / right | size from: next key / whole row · add a key after it (Studio's picker) · edit its tap, swipes, split · remove it · split the row before it · arrangement back to the layout's own |
+
+**Pull to resize** (build 92, il-013): while a layer is on, put a finger
+on what you want bigger and pull. A key gets wider pulled right (narrower
+left) by quarter units, its edge following the finger, the row keeping
+its width as with ↑ ↓; the whole keyboard, a bar or a row gets taller
+pulled up (shorter down) by steps of about 12dp. The pull selects what it
+starts on, and each pull is one undo step.
 
 Back and ↖ undo one step (each menu action is one), ↙ all since the
 keyboard was shown; Back with nothing to undo leaves the focus. The
