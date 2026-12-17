@@ -360,6 +360,12 @@ public final class CodeTable
     final ListView list = new ListView(act);
     list.setAdapter(grid);
     list.setFastScrollEnabled(true);
+    // The slider takes every touch in a 48dp strip at the edge (il-012):
+    // the cells end before it, the slider sits in that gutter.
+    final int gutter = (int)(48 * dp);
+    list.setScrollBarStyle(View.SCROLLBARS_OUTSIDE_OVERLAY);
+    list.setPadding(0, 0, gutter, 0);
+    heads.setPadding(0, 0, gutter, 0);
     box.addView(q);
     box.addView(heads);
     box.addView(list, new LinearLayout.LayoutParams(
